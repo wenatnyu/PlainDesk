@@ -15,9 +15,18 @@ Use copies of important files while testing. Complex formatting, formulas and ol
 
 ## Start here
 
-Choose the **Universal** ZIP for Apple silicon or Intel. Unzip it and move PlainDesk to Applications. The preview has an ad hoc signature and is not notarized by Apple. macOS may block a downloaded build. You can also [build from source](#build-from-source).
+Download [**PlainDesk-Mac-universal.zip**](https://github.com/wenatnyu/PlainDesk/releases/download/v0.2.1/PlainDesk-Mac-universal.zip) for Apple silicon or Intel. Unzip it, drag **PlainDesk.app** to **Applications**, then double-click it.
 
-[Release notes and checksums](https://github.com/wenatnyu/PlainDesk/releases/tag/v0.2.1) · [macOS build status](https://github.com/wenatnyu/PlainDesk/actions/workflows/macos.yml) · [Report a bug](https://github.com/wenatnyu/PlainDesk/issues/new/choose)
+**If macOS can’t verify PlainDesk**
+
+This preview isn’t notarized by Apple. Only continue if you trust the source and [verify the download](#verify-a-download).
+
+1. Dismiss the alert and open **System Settings → Privacy & Security**.
+2. Scroll to **Security**, click **Open Anyway** for PlainDesk, then confirm.
+
+If macOS says the app is damaged or will harm your Mac, **don’t open it**. [Apple’s guide](https://support.apple.com/en-us/102445)
+
+[Release notes and checksums](https://github.com/wenatnyu/PlainDesk/releases/tag/v0.2.1) · [Build from source](#build-from-source) · [macOS build status](https://github.com/wenatnyu/PlainDesk/actions/workflows/macos.yml) · [Report a bug](https://github.com/wenatnyu/PlainDesk/issues/new/choose)
 
 | Action | Shortcut or menu |
 | --- | --- |
@@ -65,7 +74,7 @@ The file size limit is 64 MiB, with up to 180 MiB of unpacked data. Encrypted fi
 
 ### Verify a download
 
-Download `SHA256SUMS.txt` and the ZIP file from the same release. In their folder, run the following command for the Universal build. The output should be `PlainDesk-Mac-universal.zip: OK`.
+Keep the ZIP and [SHA256SUMS.txt](https://github.com/wenatnyu/PlainDesk/releases/download/v0.2.1/SHA256SUMS.txt) from the same release in one folder. In Terminal, run this command there. For the smaller Apple silicon ZIP, replace `universal` with `arm64`. Continue only if the ZIP shows `OK`.
 
 ```sh
 grep '  PlainDesk-Mac-universal.zip$' SHA256SUMS.txt | shasum -a 256 -c -
