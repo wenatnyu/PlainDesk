@@ -17,7 +17,7 @@ Use copies of important files while testing. Complex formatting, formulas and ol
 
 Choose the **Universal** ZIP for Apple silicon or Intel. Unzip it and move PlainDesk to Applications. The preview has an ad hoc signature and is not notarized by Apple. macOS may block a downloaded build. You can also [build from source](#build-from-source).
 
-[Release notes and checksums](https://github.com/wenatnyu/PlainDesk/releases/tag/v0.2.1) · [Report a bug](https://github.com/wenatnyu/PlainDesk/issues/new/choose)
+[Release notes and checksums](https://github.com/wenatnyu/PlainDesk/releases/tag/v0.2.1) · [macOS build status](https://github.com/wenatnyu/PlainDesk/actions/workflows/macos.yml) · [Report a bug](https://github.com/wenatnyu/PlainDesk/issues/new/choose)
 
 | Action | Shortcut or menu |
 | --- | --- |
@@ -62,6 +62,14 @@ Drafts and backups contain document data. PlainDesk does not encrypt them. Clear
 Spreadsheet calculations cover basic arithmetic, same-sheet references, ranges, `SUM`, `AVERAGE`, `MIN`, `MAX`, `COUNT` and `ROUND`. Verify important results in a full spreadsheet application. Use the cell address field to jump to a cell such as B12. Double-click to edit a value. On slides, double-click empty space to add a text box and drag the handle above it to move it.
 
 The file size limit is 64 MiB, with up to 180 MiB of unpacked data. Encrypted files, macros and digital signatures are unsupported. XLS workbooks exceeding 65,536 rows or 256 columns require XLSX.
+
+### Verify a download
+
+Download `SHA256SUMS.txt` and the ZIP file from the same release. In their folder, run the following command for the Universal build. The output should be `PlainDesk-Mac-universal.zip: OK`.
+
+```sh
+grep '  PlainDesk-Mac-universal.zip$' SHA256SUMS.txt | shasum -a 256 -c -
+```
 
 ### Older formats
 
