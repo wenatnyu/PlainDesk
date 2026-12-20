@@ -36,6 +36,6 @@ shasum -a 256 -c PlainDesk-Mac-universal.zip.sha256
 
 By default, local previews use an ad hoc signature. To test a signing identity already installed in your keychain, set `PLAINDESK_SIGN_IDENTITY` to its name for a single build. The script enables the hardened runtime in that mode and omits the network timestamp. Keep credentials out of the repository.
 
-The build stays local. Before distributing a download beyond local testing, review [Apple’s notarization guidance](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) for Developer ID signing, secure timestamps, notarization, and ticket stapling.
+Local builds do not upload files. For Developer ID distribution, review [Apple’s notarization guidance](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) for Developer ID signing, secure timestamps, notarization, and ticket stapling.
 
-The optional [macOS workflow](../.github/workflows/macos.yml) runs tests on Apple silicon and Intel runners and verifies preview packages. Its repository permissions are read-only. It does not upload packages or create releases.
+The [macOS workflow](../.github/workflows/macos.yml) runs read-only checks on Apple silicon and Intel runners for pull requests and pushes to main. Only a push of the exact tag `v0.2.1` in `wenatnyu/PlainDesk` enables the release job. After both checks pass, it builds the preview from the tagged commit and publishes the ZIP files and checksums in a GitHub prerelease. The release job has permission to write repository contents. Ordinary commits do not publish downloads.
