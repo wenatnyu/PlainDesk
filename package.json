@@ -1,0 +1,28 @@
+{
+  "name": "plaindesk",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash build.sh",
+    "web": "node bundle.mjs",
+    "test": "npm run web && npm run test:backup && npm run test:editor && npm run test:desktop",
+    "test:desktop": "node tests/features.mjs && swiftc native/Files.swift native/Backups.swift native/Document.swift native/Library.swift native/Window.swift native/Desktop.swift tests/DesktopTests.swift tests/LegacyTests.swift -o build/check-desktop && build/check-desktop",
+    "package": "bash scripts/package.sh",
+    "test:backup": "mkdir -p build && swiftc native/Files.swift native/Backups.swift native/Document.swift tests/BackupTests.swift -o build/check-backups && build/check-backups",
+    "test:editor": "swiftc native/Files.swift native/Backups.swift native/Document.swift native/Library.swift tests/main.swift -o build/check && build/check",
+    "test:legacy": "npm run web && npm run test:desktop -- --legacy"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "lucide": "0.468.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "license": "MIT",
+  "description": "A local, lightweight document, spreadsheet and presentation editor for macOS.",
+  "engines": {
+    "node": ">=20"
+  }
+}

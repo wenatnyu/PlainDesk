@@ -1,0 +1,14 @@
+node_modules/
+build/
+.DS_Store
+*.app
+*.zip
+.env
+.env.*
+*.p12
+*.p8
+*.key
+*.mobileprovision
+*.provisionprofile
+*.pdraft
+~$*

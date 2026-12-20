@@ -1,0 +1,70 @@
+.pd-writer {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 26px clamp(14px, 4vw, 64px) 44px;
+  background: var(--bg);
+}
+.pd-page {
+  box-sizing: border-box;
+  max-width: var(--page-width, 794px);
+  min-height: max(100%, 1000px);
+  padding: min(10vw, var(--margin-top, 84px)) min(11vw, var(--margin-right, 90px))
+           min(10vw, var(--margin-bottom, 84px)) min(11vw, var(--margin-left, 90px));
+  margin: 0 auto;
+  border-radius: 3px;
+  box-shadow: 0 2px 12px #1b191509, 0 0 0 1px #13120d12;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  outline: 0;
+  cursor: text;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  user-select: text;
+  -webkit-user-select: text;
+  caret-color: var(--accent);
+}
+.pd-page p, .pd-page div { margin: 0 0 .55em; min-height: 1em; }
+.pd-page p[data-marker]::before { content: attr(data-marker); margin-right: .55em; }
+.pd-page [data-page-start]:not(:first-child) { padding-top: 1.5em; border-top: 1px dashed #ccc; }
+.pd-page [data-break] {
+  display: inline-block;
+  width: 100%;
+  text-indent: 0;
+  text-align: center;
+  color: #858581;
+  font: 11px/2 -apple-system, sans-serif;
+  background: linear-gradient(#d8d8d5, #d8d8d5) center / 100% 1px no-repeat;
+}
+.pd-page [data-break]::before { content: attr(data-break); background: #fff; padding: 0 8px; }
+.pd-page [data-link] { color: #28669c; text-decoration: underline; }
+.pd-page [data-keep] { cursor: default; }
+.pd-page .pd-opaque { background: var(--bg); padding: .12em .25em; color: var(--muted); }
+.pd-page img { max-width: 100%; height: auto; vertical-align: middle; }
+.pd-page table { color: inherit; font: inherit; width: 100%; table-layout: fixed; border-collapse: collapse; margin: .5em 0 1em; }
+.pd-page td { border: 1px solid #d8d8d5; padding: 6px 9px; vertical-align: top; }
+.pd-page td > :last-child { margin-bottom: 0; }
+.pd-write-divider { width: 1px; height: 17px; background: var(--line); margin: 0 6px; }
+.pd-write-size {
+  font: 13px -apple-system, sans-serif;
+  color: var(--ink);
+  background-color: transparent;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 3px 6px;
+  height: 26px;
+  width: 70px;
+}
+@media (prefers-color-scheme: dark) {
+  .pd-page {
+    color-scheme: light;
+    --paper: #fff;
+    --ink: #282826;
+    --bg: #f5f5f3;
+    --muted: #676762;
+    box-shadow: 0 3px 20px #0003;
+  }
+  .pd-write-size { color-scheme: dark; }
+}

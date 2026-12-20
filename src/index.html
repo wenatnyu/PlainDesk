@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PlainDesk</title>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main id="home">
+    <div class="welcome">
+      <h1>PlainDesk</h1>
+      <div class="choices">
+        <button aria-label="New Document" data-new="docx" title="New Document">
+          <div class="preview document"><div class="mini-page"><strong>Aa</strong><i></i><i></i><i></i></div></div>
+          <b>Document</b><small>DOCX</small>
+        </button>
+        <button aria-label="New Spreadsheet" data-new="xlsx" title="New Spreadsheet">
+          <div class="preview workbook"><div class="mini-page"><span></span></div></div>
+          <b>Spreadsheet</b><small>XLSX</small>
+        </button>
+        <button aria-label="New Presentation" data-new="pptx" title="New Presentation">
+          <div class="preview deck"><div class="mini-page"><span></span><aside><i></i><i></i><i></i></aside></div></div>
+          <b>Presentation</b><small>PPTX</small>
+        </button>
+      </div>
+      <button class="primary" id="open"><span data-icon="folder"></span>Open File<kbd>⌘O</kbd></button>
+      <div class="hint">or drop a file here</div>
+      <section id="recovery" class="library" hidden>
+        <h2>Recover Drafts</h2>
+        <ul></ul>
+      </section>
+      <section id="recents" class="library" hidden>
+        <h2>Recent Files<button id="clearRecent">Clear</button></h2>
+        <ul></ul>
+      </section>
+    </div>
+  </main>
+  <main id="desk" hidden>
+    <header id="bar">
+      <div class="actions">
+        <button title="Back to Home" aria-label="Back to Home" data-icon="back" id="homeBtn"></button>
+        <button title="Open File ⌘O" aria-label="Open File" data-icon="folder" id="openBtn"></button>
+      </div>
+      <div id="filename"><span id="format"></span><span id="name"></span></div>
+      <div class="actions">
+        <button id="saveAs" data-icon="copy" title="Save As… ⇧⌘S" aria-label="Save As"></button>
+        <button id="save" class="primary" title="Save ⌘S">Save</button>
+      </div>
+    </header>
+    <section id="workspace"></section>
+    <footer><span id="status"></span><span id="state"></span></footer>
+  </main>
+  <input type="file" hidden id="pick" accept=".docx,.xlsx,.pptx">
+  <div id="drop" hidden>Drop to open</div>
+  <div id="loading" hidden role="status">Opening file…</div>
+  <div role="status" id="notice" hidden></div>
+  <dialog id="ask">
+    <h2>Save changes?</h2><p></p>
+    <form method="dialog"><button value="discard">Don’t Save</button><button value="cancel">Cancel</button><button value="save" class="primary" autofocus>Save</button></form>
+  </dialog>
+  <dialog id="compatibility">
+    <h2>Save over the original?</h2><p></p>
+    <form method="dialog"><button value="copy">Save As…</button><button value="cancel" autofocus>Cancel</button><button value="save" class="primary">Save</button></form>
+  </dialog>
+  <dialog id="revert">
+    <h2>Revert to Original?</h2><p></p>
+    <form method="dialog"><button value="cancel" autofocus>Cancel</button><button value="revert" class="primary">Revert</button></form>
+  </dialog>
+  <dialog id="discardDraft">
+    <h2>Discard this draft?</h2><p></p>
+    <form method="dialog"><button value="discard">Discard</button><button value="cancel" class="primary" autofocus>Cancel</button></form>
+  </dialog>
+</body>
+</html>
