@@ -1,0 +1,36 @@
+name: Sync v0.2.1 release notes
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-preview-notes.yml']
+permissions: {}
+jobs:
+  notes:
+    if: github.repository == 'wenatnyu/PlainDesk' && github.event.before == '49de833478977ffb3db11b6f4dc790681b62a226'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Update only the preview description if it has not changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/wenatnyu/PlainDesk"
+          gh api "$repo/contents/docs/releases/0.2.1.md?ref=49de833478977ffb3db11b6f4dc790681b62a226" --jq '.content' | base64 --decode > notes.md
+          gh api "$repo/releases/tags/v0.2.1" > current.json
+          jq -e '.id == 490169342 and .tag_name == "v0.2.1" and .prerelease and (.draft | not)' current.json
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          def digest(text):
+              return hashlib.sha256(text.replace("\r\n", "\n").strip().encode()).hexdigest()
+          old = json.loads(pathlib.Path("current.json").read_text())["body"]
+          new = pathlib.Path("notes.md").read_text()
+          if digest(old) != "5b08a155ab6041a3a5f2038f745bdcf0d4e9b216d91f270b7c9fbbdb5f319083":
+              raise SystemExit("Release notes have changed")
+          if digest(new) != "a06eb88a181c9b873c411b575933ba2941e0a33c1915d36190b9ae64c35ebc82":
+              raise SystemExit("Unexpected source document")
+          pathlib.Path("update.json").write_text(json.dumps({"body": new}))
+          PY
+          gh api --method PATCH "$repo/releases/490169342" --input update.json --jq '.html_url'
